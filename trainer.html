@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trainer Dashboard - FitZone Gym</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script type="module" src="app.js"></script>
+</head>
+<body style="background-color: #f0f2f5;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">Trainer Dashboard</span>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Trainer Info -->
+      <div class="col-md-4">
+        <div class="card shadow">
+          <div class="card-header bg-danger text-white">
+            <h5 class="card-title mb-0">Your Info</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>👤 Name:</strong> <span id="trainerName"></span></p>
+            <p><strong>📞 Phone:</strong> <span id="trainerPhone"></span></p>
+            <p><strong>📅 Joined on:</strong> <span id="trainerJoinDate"></span></p>
+            <hr>
+            <p><strong>Total Users:</strong> <span id="totalUsers">...</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Select User -->
+      <div class="col-md-8">
+        <div class="card shadow mb-4">
+          <div class="card-header bg-success text-white">
+            <h5 class="card-title mb-0">Select & Update User</h5>
+          </div>
+          <div class="card-body">
+            <label for="userSelect"><strong>Select User:</strong></label>
+            <select id="userSelect" class="form-select mb-3"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected User Info -->
+      <div class="col-md-4">
+        <div class="card shadow mb-4">
+          <div class="card-header bg-secondary text-white">
+            <h5 class="card-title mb-0">Selected User Info</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>👤 Name:</strong> <span id="selectedUserName">N/A</span></p>
+            <p><strong>📞 Phone:</strong> <span id="selectedUserPhone">N/A</span></p>
+            <p><strong>📧 Email:</strong> <span id="selectedUserEmail">N/A</span></p>
+            <p><strong>📏 Last Height:</strong> <span id="selectedUserHeight">N/A</span></p>
+            <p><strong>⚖️ Last Weight:</strong> <span id="selectedUserWeight">N/A</span></p>
+            <p><strong>📊 BMI:</strong> <span id="bmiValue">N/A</span></p>
+            <p><strong>📋 Category:</strong> <span id="bmiCategory">N/A</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update Measurement -->
+      <div class="col-md-4">
+        <div class="card shadow mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">Update Measurements</h5>
+          </div>
+          <div class="card-body">
+            <input id="height" class="form-control mb-2" placeholder="Height (cm)">
+            <input id="weight" class="form-control mb-2" placeholder="Weight (kg)">
+            <button class="btn btn-primary mt-2" onclick="updateMeasurement()">Update</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Membership Info -->
+      <div class="col-md-4">
+        <div class="card shadow mb-4">
+          <div class="card-header bg-warning text-dark">
+            <h5 class="card-title mb-0">Membership Info</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>Plan:</strong> <span id="plan">N/A</span></p>
+            <p><strong>Expires on:</strong> <span id="expiryDate">N/A</span></p>
+            <label for="planSelect"><strong>Renew Plan:</strong></label>
+            <select id="planSelect" class="form-select mb-2">
+              <option value="Monthly">Monthly - ₹999</option>
+              <option value="Quarterly">Quarterly - ₹2499</option>
+              <option value="Yearly">Yearly - ₹8999</option>
+            </select>
+            <button class="btn btn-success" onclick="renewMembership()">Renew Membership</button>
+            <p id="renewMsg" class="mt-2 text-success"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update Schedule -->
+      <div class="col-md-12">
+        <div class="card shadow mb-4">
+          <div class="card-header bg-info text-dark">
+            <h5 class="card-title mb-0">Update Weekly Schedule</h5>
+          </div>
+          <div class="card-body">
+            <table class="table table-bordered" id="trainerScheduleTable">
+              <thead class="table-light">
+                <tr><th>Day</th><th>Activity</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Monday</td><td><select class="form-select" data-day="Monday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+                <tr><td>Tuesday</td><td><select class="form-select" data-day="Tuesday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+                <tr><td>Wednesday</td><td><select class="form-select" data-day="Wednesday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+                <tr><td>Thursday</td><td><select class="form-select" data-day="Thursday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+                <tr><td>Friday</td><td><select class="form-select" data-day="Friday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+                <tr><td>Saturday</td><td><select class="form-select" data-day="Saturday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+                <tr><td>Sunday</td><td><select class="form-select" data-day="Sunday"><option value="">-- Select --</option><option>Cardio</option><option>Strength Training</option><option>Upper Body</option><option>Lower Body</option><option>Full Body Workout</option><option>Chest & Triceps</option><option>Back & Biceps</option><option>Leg Day</option><option>Shoulder Workout</option><option>Core/Abs</option><option>HIIT</option><option>Functional Training</option><option>Mobility & Flexibility</option><option>Pilates</option><option>Yoga</option><option>Zumba</option><option>CrossFit</option><option>Rest/Recovery</option></select></td></tr>
+              </tbody>
+            </table>
+            <button class="btn btn-primary" onclick="updateSchedule()">Save Schedule</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

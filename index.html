@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FitZone Gym - Home</title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow: hidden; /* disables all scrolling */
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .logo {
+      max-width: 120px;
+      margin-bottom: 10px;
+    }
+
+    .gallery .row {
+      flex-wrap: wrap;
+    }
+
+    .gallery img {
+      object-fit: cover;
+      height: 150px;
+      width: 100%;
+    }
+
+    .gallery .col-md-3 {
+      padding-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm py-4 text-center">
+    <img src="images.png" alt="FitZone Gym Logo" class="logo mx-auto" />
+    <h1 class="display-5 fw-bold">🏋️‍♂️ FitZone Gym 🏋️‍♀️</h1>
+    <p class="lead mx-auto" style="max-width: 800px;">
+      Welcome to <strong>FitZone Gym</strong> — your ultimate fitness companion! We believe in strength, discipline, and a healthy life.
+      From lifting to cardio, train smarter, track your progress, and achieve your goals with ease.
+    </p>
+    <p class="mb-0"><strong>📍 Address:</strong> Opposite SBI, near Ambedkar Chowk, Begusarai 851101</p>
+    <p><strong>📞 Contact:</strong> <a href="tel:9110312360">9110312360</a></p>
+    <a href="login.html" class="btn btn-primary mt-2">🔑 Login / Register</a>
+  </header>
+
+  <!-- Gallery Section -->
+  <div class="container py-4 gallery">
+    <div class="row g-3 text-center">
+      <div class="col-md-3 col-sm-6">
+        <img src="download (1).jpeg" class="img-fluid rounded shadow-sm" alt="Gym 1">
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <img src="images.jpeg" class="img-fluid rounded shadow-sm" alt="Gym 2">
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <img src="images (2).jpeg" class="img-fluid rounded shadow-sm" alt="Gym 3">
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <img src="images (1).jpeg" class="img-fluid rounded shadow-sm" alt="Gym 4">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
